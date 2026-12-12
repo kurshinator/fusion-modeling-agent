@@ -1,11 +1,11 @@
 # Validation Checklist
 
-Use `PASS`, `FAIL`, `NOT_RUN`, or `N/A` with a reason. A pass needs evidence against a defined criterion. Record model revision, Fusion build, execution route, parameter expressions and test set, source revision, measuring method and result units. Treat required failed or unverified checks as open at the requested gate.
+Use `PASS`, `FAIL`, `NOT_RUN`, or `N/A` with a reason. A pass needs evidence against a defined criterion. Record model revision, SolidCraft build, execution route, parameter expressions and test set, source revision, measuring method and result units. Treat required failed or unverified checks as open at the requested gate.
 
 | ID | Check | Evidence |
 |---|---|---|
 | V01 | Model scope and provenance | Correct file, components and occurrences, intended design mode, input revisions, open assumptions and expected exports. |
-| V02 | Constraints and references | Driving sketches fully constrained or exceptions explained. Confirm intended closed profiles, active expressions, and legitimate external references. |
+| V02 | Constraints and references | Driving sketches solved with zero degrees of freedom. Confirm intended closed profiles, active expressions, and legitimate external references. |
 | V03 | Recompute and timeline | Recompute and inspect feature health and diagnostics. Compare component, body and key feature counts against expected values. Resolve or document each warning. |
 | V04 | Geometry integrity | Intended solids confirmed, required volumes positive, no unexplained disconnected pieces. Use section views to inspect shell, local wall sections, joins, small features and cut extents. If using surfaces, check intended boundaries and continuity at controlled transitions. |
 | V05 | Nominal dimensions | Measure critical dimensions from agreed datums, including hole layouts, wall sections and mating envelopes. Compare to controlled model intent using explicit units. |
@@ -16,7 +16,7 @@ Use `PASS`, `FAIL`, `NOT_RUN`, or `N/A` with a reason. A pass needs evidence aga
 | V10 | Physical performance | Compare structural, thermal, acoustic, sealing or durability evidence with required test conditions. Record assumptions, load cases, material data, and any prototype test or simulation results. |
 | V11 | Export and reopen | Reopen the native deliverable or verify linked assembly dependencies. Reimport the exchange file when needed and confirm units, geometry and expected coverage. Review drawings against the released model. |
 
-For parametric rebuilds, verify that the final design has no Form (T-spline), base feature, mesh, or imported freeform bodies. Flex outer-form drivers and overall size, then verify recompute and internal fit. Measure and report shell deviation against the freeform reference where one was supplied. Record any explicitly requested shape-only exception.
+For parametric rebuilds, verify that the final design has no reference meshes or imported bodies substituting for requested editable features. Flex outer-form drivers and overall size, then verify recompute and internal fit. Measure and report shell deviation against the freeform reference where one was supplied. Record any explicitly requested shape-only exception.
 
 ## Evidence record for each check
 

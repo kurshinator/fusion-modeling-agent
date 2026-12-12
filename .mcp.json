@@ -1,8 +1,9 @@
 {
   "mcpServers": {
-    "autodesk-fusion": {
-      "type": "http",
-      "url": "http://127.0.0.1:27182/mcp"
+    "solidcraft": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["tools/solidcraft_cli.py", "mcp"]
     }
   }
 }

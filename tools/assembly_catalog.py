@@ -8,11 +8,11 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-STARTER = ROOT / "catalog" / "Fusion_Assembly_Catalog.md"
+STARTER = ROOT / "catalog" / "Assembly_Catalog.md"
 ARCHIVE = re.compile(r"a1\.0\.0_(0[0-9]|10)\.7z")
 ASSEMBLY = re.compile(r"[0-9]+_[0-9a-f]{8}")
 MEMBERS = dict(preview="assembly.png", step="assembly.step",
-               metadata="assembly.json", smt="assembly.smt")
+               metadata="assembly.json")
 BASE_URL = "https://fusion-360-gallery-dataset.s3-us-west-2.amazonaws.com/assembly/a1.0.0"
 
 
@@ -65,7 +65,7 @@ def index(args):
     archives = sorted(p for p in args.directory.glob("*.7z") if ARCHIVE.fullmatch(p.name))
     if not archives:
         raise ValueError("No numbered Autodesk Assembly archives in that folder.")
-    lines = ["# Local Fusion Assembly Catalog", "",
+    lines = ["# Local STEP Assembly Catalog", "",
              "Generated from local archive metadata. Inspect previews to confirm product matches. "
              "Autodesk limits dataset use to non-commercial research.", "",
              "| Batch | Assembly ID | Source title | Tags | Component and body names |",

@@ -2,11 +2,11 @@
 
 ## Import checks
 
-Open an existing Blender file or import GLB/glTF if it preserves assembly structure. For Fusion OBJ exports, preserve each part's name and confirm how its transform is carried over. Per-part exports need a shared assembly coordinate frame or a placement map. Measure a known dimension and verify orientation, hierarchy, normals, and seams. Re-export finer mesh geometry if curves facet at the intended close-up distance. Preserve the Fusion model as the engineering source.
+Open an existing Blender file or import GLB/glTF if it preserves assembly structure. For SolidCraft OBJ exports, preserve each part's name and confirm how its transform is carried over. Per-part exports need a shared assembly coordinate frame or a placement map. Measure a known dimension and verify orientation, hierarchy, normals, and seams. Re-export finer mesh geometry if curves facet at the intended close-up distance. Preserve the SolidCraft model as the engineering source.
 
 Apply one material per finish where practical. Use Principled BSDF, color data for base color, and Non-Color for roughness and normal maps. Start with subtle normal or bump for weave. Check physical texture scale against a known dimension. Use material overrides in the working render scene and record proposed finishes.
 
-[Fusion mesh export](https://help.autodesk.com/cloudhelp/ENU/Fusion-Mesh/files/MESH-SAVE-AS-MESH.htm) · [Blender OBJ](https://docs.blender.org/manual/en/5.0/files/import_export/obj.html) · [Blender Principled BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html)
+[Blender OBJ](https://docs.blender.org/manual/en/5.0/files/import_export/obj.html) · [Blender Principled BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html)
 
 | Shot | Setup | Review |
 |---|---|---|

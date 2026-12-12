@@ -1,6 +1,6 @@
 # Cinematic exploded animation
 
-Use this option for Blender product videos, including cinematic exploded sequences, assembly sequences, and camera walkthroughs. Retain the still-render workflow for look development and use the already approved materials and studio rig where applicable. Fusion remains the source of part dimensions and assembly placement.
+Use this option for Blender product videos, including cinematic exploded sequences, assembly sequences, and camera walkthroughs. Retain the still-render workflow for look development and use the already approved materials and studio rig where applicable. SolidCraft remains the source of part dimensions and assembly placement.
 
 ## Stage the model and action
 

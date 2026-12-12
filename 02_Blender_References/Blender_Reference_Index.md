@@ -29,4 +29,4 @@ The two Poly Haven assets and the Khronos model are CC0. Terms for source scenes
 | **INDEX 3D mechanical switch** | A Blender keyframing and lighting walkthrough. The companion source file has separate access through the creator. [Tutorial](https://www.youtube.com/watch?v=CNEwe6FGQEE) · [Source file page](https://www.patreon.com/index3d/posts/blend-file-view-107390379) |
 | **BlendAtlas mechanical switch** | The creator lists an editable Cycles scene for a looping exploded view. Use it to study keyframes and assembly order if you acquire the project. [Creator listing](https://blendatlas.com/products/mechanical-switch-exploded-view-animation-blender-3d) |
 
-For the speaker tutorial, pick **a studio scene for the hero**, **Orbit and Terlenka for the fabric close-up**, and **Honeywell or Onemarsmedia for the exploded animation**. Use your own Fusion assembly for the parts in the final shot.
+For the speaker tutorial, pick **a studio scene for the hero**, **Orbit and Terlenka for the fabric close-up**, and **Honeywell or Onemarsmedia for the exploded animation**. Use your own SolidCraft assembly for the parts in the final shot.

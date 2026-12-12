@@ -1,0 +1,4 @@
+[
+  {"command":"parameters.add","params":{"name":"plate_length","expression":"60 mm"}},
+  {"command":"solid.box","params":{"name":"Base plate","body_name":"Plate","operation":"new","length":"plate_length","width":"40 mm","height":"4 mm","corner":[0,0,0]}}
+]

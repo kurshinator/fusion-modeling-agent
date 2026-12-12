@@ -8,8 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("skill", nargs="?", default="fusion-modeling",
-                        choices=("fusion-modeling", "blender-product-rendering", "fusion-rendering"))
+    parser.add_argument("skill", nargs="?", default="solidcraft-modeling",
+                        choices=("solidcraft-modeling", "blender-product-rendering", "solidcraft-preview"))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     source = ROOT / ".claude" / "skills" / args.skill

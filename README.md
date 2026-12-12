@@ -1,82 +1,72 @@
-# Fusion Modeling & Engineering Agent
+# SolidCraft Modeling & Engineering Agent
 
-An Agent Skill and project reference library for Claude and Autodesk Fusion. It covers modeling standards, engineering design patterns, manufacturing, the Fusion API, and validation. The Assembly Catalog lets you narrow a project to a few reference models before importing geometry.
+Turn a dimensioned brief, sketch or STEP reference into an editable SolidCraft
+design with Codex or Claude Code. The project includes CAD instructions, an
+optional STEP reference catalog, a local test model and Blender rendering tools.
 
-**Following the video?** The [v0.1.0 Video companion release](https://github.com/mattward5500/fusion-modeling-agent/releases/tag/v0.1.0) preserves the tutorial version and includes the three skill ZIPs.
+## Setup
 
-## Set up from the GitHub link
-
-In a **local Claude Code session** with Git and Python 3.9 or newer, paste:
-
-> Set up https://github.com/mattward5500/fusion-modeling-agent on this computer. Follow the repository's setup steps, download the starter Blender references, and check what I still need to enable in Fusion.
-
-Claude can use your existing checkout or clone the repository into a folder you can access. If your session starts elsewhere, open the checkout as the active project so Claude Code loads the included instructions and skills. If you prefer to run setup yourself:
+Open this checkout as the project root. Install SolidCraft and Python 3.9 or newer.
+Run the following commands from the repository root.
 
 ```sh
-git clone https://github.com/mattward5500/fusion-modeling-agent.git
-cd fusion-modeling-agent
-python3 tools/setup_project.py
-claude
+python3 tools/setup_project.py --offline
+python3 tools/check_solidcraft.py
 ```
 
-The checkout already contains **Fusion Modeling**, **Blender Product Rendering**, **Fusion Rendering** for fallback stills, the project instructions, the starter Assembly Catalog, and the Fusion MCP configuration. The setup command creates the local working folders. When Blender is available, setup downloads about 66 MB of CC0 references: Terlenka fabric, a studio HDRI, and an importable radio model. It verifies the files and reuses them on subsequent runs. Add `--offline` to set up without downloads. [Claude Code project skills](https://code.claude.com/docs/en/skills#choose-where-skills-load) · [Claude project instructions in a checkout](https://code.claude.com/docs/en/memory)
+The check uses temporary files. It builds a 60 × 40 × 4 mm plate, varies its
+length to 75 mm, verifies the saved baseline, reopens STEP and checks PNG output.
+The launcher uses SOLIDCRAFT_CLI if set, then PATH and the macOS app bundle.
+To select another installation set SOLIDCRAFT_CLI to the full executable path.
 
-**One-time app setup.** Install and sign in to Fusion, open a design, then enable **Preferences → General → API → Fusion MCP Server**. Claude Code asks you to approve the project connection to Fusion's default local port when you open the checkout. Install Blender for the full visualization workflow. If setup cannot find Blender, it skips the starter Blender downloads and you can render stills in Fusion. After connecting, test Fusion on a scratch document. [Autodesk connection instructions](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionDesktopMcp/files/ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html.html) · [Blender downloads](https://www.blender.org/download/)
+- **Codex** reads [AGENTS.md](AGENTS.md). Use your existing SolidCraft MCP connection. Without one, the project can still build saved designs through the CLI below.
+- **Claude Code** reads [CLAUDE.md](CLAUDE.md) and can start the [project MCP server](.mcp.json) over stdio. Approve the project connection in your client. The launcher grants this server access to the project’s local-data folder.
+- **Other MCP clients** can launch Python 3 with the absolute path to tools/solidcraft_cli.py followed by the argument `mcp`. Use a local session with file access for execution.
 
-**Using Claude in a browser?** You can still give Claude the link and follow its setup guidance. To configure a Claude Project, paste [Claude Project Instructions](Claude_Project_Instructions.md) into **Set project instructions**, upload the seven [context files](.claude/skills/fusion-modeling/references/), and optionally install the [modeling ZIP](fusion-modeling-skill.zip), [Blender ZIP](blender-product-rendering-skill.zip), or [Fusion still-render fallback ZIP](fusion-rendering-skill.zip) via **Customize → Skills**. Use a local session or a connected desktop tool for Fusion and Blender execution. [Claude Project setup](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects) · [Claude Skill setup](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+For live edits open the intended design in SolidCraft before connecting.
+Ask the agent to read the current document with `inspect_design` and confirm
+the revision. A headless session can be empty even when a design is open elsewhere.
 
-**Following the tutorial?** The [reference download guide](Reference_Downloads.md) links to editable Blender studio scenes, animation examples, and optional Autodesk CAD batches. The Autodesk batch is only needed when you choose to retrieve a model from it.
+## Try a design
 
-## Start a modeling job
+> Make an editable 60 × 40 × 4 mm mounting plate. Add four 3.2 mm through holes,
+> each 5 mm from its two nearest edges. Test that the edge offsets stay fixed
+> when the length increases to 75 mm. Restore 60 mm and deliver .sc and STEP.
 
-1. Describe the product, what it needs to do, and any fixed size or hardware constraints. If you start without a brief, Claude asks what you want to model.
-2. Claude checks the Assembly Catalog and recommends up to three models or components, with batch numbers, IDs, and the files to retrieve.
-3. Give Claude a sketch or open an existing Fusion freeform model. Claude uses it to define the design intent, plan editable features, and build and validate the design when live Fusion access is available.
-
-You can start with **“Let’s model something.”** A more specific opening is **“I want a desktop Bluetooth speaker with room for two drivers and a removable rear plate.”** Claude uses that brief to search before it asks for design geometry. See [Modeling Workflow](.claude/skills/fusion-modeling/references/Modeling_Workflow.md) for both input routes.
-
-## Render and animate in Blender
-
-The [Blender skill](.claude/skills/blender-product-rendering/) is included in Claude Code checkouts. Use the [skill ZIP](blender-product-rendering-skill.zip) for manual installation, or rebuild it with `python3 tools/package_skill.py blender-product-rendering`.
-
-Give the session access to Blender, the model, and your local `02_Blender_References` folder. After modeling in Fusion, use the Blender skill for studio stills, texture close-ups, exploded views, assembly animations, and camera walkthroughs. It reads the reference index, prepares an editable scene, and renders locally when available.
-
-### Without Blender, render stills in Fusion
-
-Use the [Fusion Rendering fallback](.claude/skills/fusion-rendering/) for hero images, finish studies, and orthographic stills. It is already in a Claude Code checkout. For manual installation, upload the [Fusion Rendering skill ZIP](fusion-rendering-skill.zip). Tell Claude which Fusion design and view to render. Claude checks the available Render workspace or local Fusion API. When it cannot render, it provides the scene settings and marks the image pending. The cinematic animation workflow uses Blender.
-
-## Find and retrieve a model
-
-Start with the [Assembly Catalog](catalog/Fusion_Assembly_Catalog.md). Its starter shortlist contains the most relevant reviewed examples from batches 00–10 for speaker and electronics-enclosure projects. Use the catalog and helper from the repository root.
+The [minimal example](examples/plate.json) demonstrates the base plate alone.
+Use a fresh output name if you already have files at these paths.
 
 ```sh
-python3 tools/assembly_catalog.py search speaker grille
-python3 tools/assembly_catalog.py search enclosure --catalog /path/to/Fusion_Assembly_Catalog.md
+python3 tools/solidcraft_cli.py run examples/plate.json --param-check strict --save local-data/plate.sc --out local-data/plate.step
+python3 tools/solidcraft_cli.py eval local-data/plate.sc --param 'plate_length=75 mm'
+python3 tools/solidcraft_cli.py snapshot local-data/plate.sc --out local-data/plate.png --no-grid --no-axes
 ```
 
-Search terms are combined with AND. A result includes a batch and assembly ID. If the archive is missing, use the catalog's official Autodesk link for that batch. Autodesk distributes complete batch archives. The retrieval command extracts only selected members from an archive you have downloaded. It uses Python 3 and `bsdtar` with 7z support, which ships on macOS.
+The [modeling skill](.claude/skills/solidcraft-modeling/SKILL.md) covers dimensions,
+feature dependencies, assemblies, manufacturing and [acceptance checks](.claude/skills/solidcraft-modeling/references/Validation_Checklist.md).
+Keep .sc as the editable source. STEP transfers geometry. Inspect imported units and
+part placement before using a reference.
 
-```sh
-python3 tools/assembly_catalog.py extract local-data/a1.0.0_02.7z 36189_4338d4eb --output local-data/references --files preview step
-```
+## Images and optional assets
 
-Open the extracted `assembly.png` to confirm the match, then import `assembly.step` in Fusion. Request `metadata` for component names and relationships, or `smt` for a workflow that needs native kernel geometry. STEP provides geometry. To use a full local catalog from downloaded archives, rebuild it whenever you add batches.
+Use [SolidCraft preview](.claude/skills/solidcraft-preview/SKILL.md) for viewport
+images. For studio images, close-ups or animation export OBJ with
+`python3 tools/solidcraft_cli.py run local-data/plate.sc --out local-data/plate.obj`
+and follow the [Blender skill](.claude/skills/blender-product-rendering/SKILL.md).
+Running `python3 tools/setup_project.py` without --offline downloads the starter
+assets when Blender is available. See the [Blender index](02_Blender_References/Blender_Reference_Index.md).
 
-```sh
-python3 tools/assembly_catalog.py index /path/to/archives --output local-data/Fusion_Assembly_Catalog.md
-python3 tools/assembly_catalog.py search speaker --catalog local-data/Fusion_Assembly_Catalog.md
-```
+Search the optional [assembly catalog](catalog/Assembly_Catalog.md) with
+`python3 tools/assembly_catalog.py search speaker`. The external Gallery dataset
+is restricted to non-commercial research. For commercial work choose your own
+or appropriately licensed references. See [downloads and terms](Reference_Downloads.md).
 
-The index reads assembly metadata and leaves other members in their archives. Its product clues come from source tags and part names, so confirm them in the preview before selecting a model.
+## Portable skills
 
-## Example request
+Download [modeling](solidcraft-modeling-skill.zip), [preview](solidcraft-preview-skill.zip)
+or [Blender](blender-product-rendering-skill.zip) for clients that accept skill ZIPs.
+Rebuild a package with `python3 tools/package_skill.py solidcraft-modeling`,
+substituting the skill directory name as needed. The checkout includes the
+launcher, example and catalog separately.
 
-> Find a compact Bluetooth speaker enclosure with two driver positions, a service panel and accessible controls. Give me up to three Assembly Catalog references with batch numbers and IDs. Then propose a Fusion feature plan with editable baffle thickness, driver spacing, and rear panel clearance.
-
-## Dataset use
-
-Autodesk licenses the Fusion 360 Gallery Dataset for non-commercial research. Retrieve archives from Autodesk. Review the license before sharing assets or generated metadata. This repository contains original guidance and a curated reference list. Keep downloaded assets and source-derived catalogs local during normal use. [Autodesk dataset license](https://github.com/AutodeskAILab/Fusion360GalleryDataset/blob/master/LICENSE.md)
-
-## License
-
-The original skills, scripts, and documentation in this repository are available under the [MIT License](LICENSE). Downloaded third-party references retain their publishers’ terms. See the [reference download guide](Reference_Downloads.md) for sources and the Autodesk dataset terms.
+Adapted from mattward5500’s modeling agent under the [MIT license](LICENSE).

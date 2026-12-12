@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "as_of": "2026-12-04",
-  "purpose": "Seed catalog for Claude Fusion parametric design and engineering. It contains references, not CAD assets.",
+  "purpose": "Seed catalog for SolidCraft parametric design and engineering. It contains references, not CAD assets.",
   "status_definitions": {
     "verified_source": "Primary source and stated scope reviewed. Asset, permissions for the specific job, and local runtime may still require checks.",
     "unverified_candidate": "Lead from prior research. Verify page, license, files, editability and relevance before use.",
@@ -9,9 +9,9 @@
   },
   "local_catalog": {
     "status": "proposed_default",
-    "root": "~/Documents/Fusion Engineering Agent/",
-    "raw_datasets": "01_Datasets/",
-    "database": "02_Reference_Catalog/reference_library.sqlite",
+    "root": "local-data/",
+    "raw_datasets": "./",
+    "database": "Assembly_Catalog.md",
     "installed_or_indexed": false,
     "lookup": [
       "Confirm job-specific permission.",
@@ -43,7 +43,7 @@
       ],
       "review": [
         "sample_status",
-        "fusion_build",
+        "solidcraft_build",
         "file_formats_verified",
         "editable_scope",
         "engineering_validation",
@@ -170,43 +170,6 @@
       "intended_use": "Inspect Autodesk's reconstruction and assembly utilities.",
       "runtime_status": "not_tested",
       "tool_license_status": "check_per_tool"
-    },
-    {
-      "id": "fusion-units",
-      "title": "Fusion API units",
-      "kind": "api_documentation",
-      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/Units_UM.htm",
-      "status": "verified_source",
-      "checked_on": "2026-12-04",
-      "intended_use": "Convert units at data and API boundaries."
-    },
-    {
-      "id": "fusion-parametrics",
-      "title": "Fusion UserParameters.add",
-      "kind": "api_documentation",
-      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_UserParameters_add.htm",
-      "status": "verified_source",
-      "checked_on": "2026-12-04",
-      "intended_use": "Create named parameters with units and expressions."
-    },
-    {
-      "id": "fusion-extrude",
-      "title": "Fusion ExtrudeFeatureInput",
-      "kind": "api_documentation",
-      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-360-API/files/fusion_ExtrudeFeatureInput.htm",
-      "status": "verified_source",
-      "checked_on": "2026-12-04",
-      "intended_use": "Use current extrude extent and operation APIs."
-    },
-    {
-      "id": "fusion-mcp",
-      "title": "Autodesk Fusion MCP overview",
-      "kind": "api_documentation",
-      "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-MCP/files/FMCP-OVERVIEW.htm",
-      "status": "verified_source",
-      "checked_on": "2026-12-04",
-      "intended_use": "Identify the correct integration. Discover tools live.",
-      "runtime_status": "not_tested"
     },
     {
       "id": "asme-gdt",
@@ -354,7 +317,7 @@
       "url": "https://www.scalecad.net/",
       "status": "unverified_candidate",
       "checked_on": null,
-      "intended_use": "Find possible native Fusion models or scripts. Inspect code and terms before use.",
+      "intended_use": "Find STEP references and check import compatibility. Inspect code and terms before use.",
       "tags": [
         "native-cad"
       ],
@@ -397,5 +360,15 @@
       "native_timeline": null,
       "engineering_validation": "not_assessed"
     }
-  ]
+  ],
+  "solidcraft_guides": {
+    "commands": "SolidCraft_Commands.md",
+    "runtime": [
+      "solidcraft-modeling",
+      "solidcraft-checking",
+      "solidcraft-editing",
+      "solidcraft-mechanisms",
+      "solidcraft-sheetmetal"
+    ]
+  }
 }
